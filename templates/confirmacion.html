@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Confirmar Adopción</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="alert alert-{{ category }}">
+        {{ message }}
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+</head>
+<body>
+    <h2>Confirmar Adopción de {{ dog.name }}</h2>
+    <div style="text-align: center; margin-bottom: 20px;">
+        <img src="{{ url_for('static', filename='uploads/' + dog.image) }}" 
+             alt="Foto de {{ dog.name }}" 
+             style="width: 200px; height: 200px; object-fit: cover; border-radius: 15px; border: 3px solid #ccc;">
+        <p><strong>Raza:</strong> {{ dog.breed }} | <strong>Edad:</strong> {{ dog.age }} años</p>
+    </div>
+    
+    <form action="/confirmar_adopcion" method="POST">
+        <input type="hidden" name="dog_id" value="{{ dog.id }}">
+        
+        <input type="text" name="name" placeholder="Nombre" required>
+        <input type="text" name="lastname" placeholder="Apellido" required>
+        <input type="text" name="id_card" placeholder="Cédula/ID" required>
+        <input type="text" name="address" placeholder="Dirección" required>
+        
+        <button type="submit">Confirmar Adopción</button>
+    </form>
+    
+    <div style="text-align: center;">
+        <a href="{{ url_for('index') }}">
+            <button type="button" style="background-color: #666;">Volver</button>
+        </a>
+    </div>
+<br>
+</body>
+</html>

@@ -1,0 +1,22 @@
+# Entorno virtual (veo la carpeta 'env' en tu imagen)
+env/
+venv/
+ENV/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Imágenes de prueba/usuario
+# Esto ignora las fotos pero mantiene la carpeta si subes un archivo .gitkeep
+static/uploads/*
+!static/uploads/.gitkeep
+
+# Base de datos local (en caso de que generes algún .sql o .sqlite)
+*.sql
+*.sqlite3
+
+# Archivos de configuración con credenciales
+.env
+instance/

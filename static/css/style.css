@@ -1,0 +1,323 @@
+/* =========================================
+   CONFIGURACIÓN GENERAL
+   ========================================= */
+:root {
+    --azul-oscuro: #1a2e58;
+    --celeste-fondo: #f0faff;
+    --celeste-acento: #e1f5fe;
+    --blanco: #ffffff;
+    --gris-suave: #666;
+    --sombra: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--celeste-fondo);
+    color: #333;
+}
+
+/* =========================================
+   BARRA DE NAVEGACIÓN (HEADER)
+   ========================================= */
+header {
+    background-color: var(--azul-oscuro);
+    padding: 0.8rem 5%;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: var(--blanco);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #00d4ff;
+}
+
+.logo-main {
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    border: 2px solid var(--blanco);
+    padding: 2px 10px;
+    border-radius: 5px;
+}
+
+/* =========================================
+   CONTENEDORES Y TÍTULOS
+   ========================================= */
+h1, h2 {
+    color: var(--azul-oscuro);
+    text-align: center;
+    margin: 40px 0 20px 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* =========================================
+   TARJETAS DE PERRITOS (CATÁLOGO)
+   ========================================= */
+.dog-card {
+    background: var(--blanco);
+    border-radius: 15px;
+    box-shadow: var(--sombra);
+    padding: 20px;
+    width: 260px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dog-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.dog-card img {
+    border-radius: 12px;
+    margin-bottom: 15px;
+    border: 3px solid var(--celeste-fondo);
+}
+
+.dog-card h2 {
+    margin: 10px 0;
+    font-size: 1.3rem;
+    text-transform: capitalize;
+}
+
+.dog-card p {
+    margin: 5px 0;
+    font-size: 0.9rem;
+    color: #555;
+}
+
+/* =========================================
+   BOTONES
+   ========================================= */
+button, .btn-adoptar {
+    background-color: var(--azul-oscuro);
+    color: var(--blanco);
+    border: none;
+    padding: 12px 28px;
+    border-radius: 30px; /* Redondeado como el botón "Saber más" */
+    cursor: pointer;
+    font-weight: bold;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.3s, transform 0.2s;
+    font-size: 0.9rem;
+}
+
+button:hover, .btn-adoptar:hover {
+    background-color: #2a4a8e;
+    transform: scale(1.05);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* =========================================
+   ESTILOS GLOBALES PARA FORMULARIOS
+   ========================================= */
+
+/* Este bloque controla el "cuadro" del formulario */
+form {
+    max-width: 450px;           /* Misma dimensión para todos */
+    margin: 40px auto;          /* Centrado horizontal */
+    background: #e1f5fe;        /* El celeste de la imagen de referencia */
+    padding: 40px;
+    border-radius: 15px;        /* Bordes redondeados */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;                  /* Espaciado uniforme entre inputs */
+}
+
+/* Estilo para todos los campos de texto y números */
+form input {
+    padding: 12px;
+    border: 1px solid #bdd7e7;
+    border-radius: 8px;
+    background-color: #ffffff;
+    font-size: 1rem;
+    outline: none;
+}
+
+form input:focus {
+    border-color: #1a2e58;      /* Cambia al azul oscuro al escribir */
+}
+
+/* Etiquetas dentro del formulario (como la de la foto) */
+form label {
+    font-weight: bold;
+    color: #1a2e58;
+    margin-bottom: -5px;
+    font-size: 0.9rem;
+}
+
+/* =========================================
+   ESTILO UNIFICADO DE BOTONES
+   ========================================= */
+
+/* Botones principales (Guardar, Confirmar Adopción) */
+button[type="submit"] {
+    background-color: #1a2e58;  /* Azul oscuro */
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 30px;        /* Estilo muy redondeado */
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+    transition: background 0.3s, transform 0.2s;
+}
+
+button[type="submit"]:hover {
+    background-color: #2a4a8e;
+    transform: scale(1.02);
+}
+
+/* Botones secundarios (Volver) */
+button[type="button"] {
+    background-color: #666;     /* Gris para acciones secundarias */
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.9rem;
+    margin-top: 10px;
+    transition: opacity 0.3s;
+}
+
+button[type="button"]:hover {
+    opacity: 0.8;
+}
+
+/* Títulos de las páginas */
+h2 {
+    color: #1a2e58;
+    text-align: center;
+    margin-top: 30px;
+    font-family: sans-serif;
+}
+
+/* Estilos para las Notificaciones Flash */
+.alert {
+    padding: 15px;
+    margin: 20px auto;
+    max-width: 450px;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: bold;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.alert-error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================
+   TABLA DE HISTORIAL (INNER JOIN VIEW)
+   ========================================= */
+.tabla-historial {
+    width: 90%;
+    max-width: 1000px;
+    margin: 30px auto;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--blanco);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: var(--sombra);
+}
+
+.tabla-historial th {
+    background-color: var(--azul-oscuro);
+    color: var(--blanco);
+    padding: 15px;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+.tabla-historial td {
+    padding: 15px;
+    text-align: center;
+    border-bottom: 1px solid var(--celeste-acento);
+    font-size: 0.95rem;
+}
+
+.tabla-historial tr:last-child td {
+    border-bottom: none;
+}
+
+.tabla-historial tr:nth-child(even) {
+    background-color: #fcfdfe;
+}
+
+.tabla-historial tr:hover {
+    background-color: var(--celeste-acento);
+    transition: background 0.2s;
+}
+
+/* Badge de fecha */
+.status-badge {
+    background: #d4edda;
+    color: #155724;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    display: inline-block;
+}
+
+/* Ajuste para el contenedor del botón volver */
+.btn-container {
+    text-align: center;
+    margin-bottom: 50px;
+}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historial de Adopciones</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="seccion-historial"> <h1>Historial de Adopciones</h1>
+
+    <div class="tabla-wrapper">
+        <div class="tabla-container">
+            <table class="tabla-historial">
+                <thead>
+                    <tr>
+                        <th>Folio</th>
+                        <th>Adoptante</th>
+                        <th>Mascota</th>
+                        <th>Raza</th>
+                        <th>Fecha de Adopción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for registro in adopciones %}
+                    <tr>
+                        <td>#{{ registro.folio }}</td>
+                        <td><strong>{{ registro.nombre_persona }} {{ registro.apellido_persona }}</strong></td>
+                        <td>{{ registro.nombre_perro }}</td>
+                        <td>{{ registro.raza }}</td>
+                        <td><span class="status-badge">{{ registro.fecha }}</span></td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5">No hay registros de adopciones disponibles.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="btn-container">
+        <a href="{{ url_for('index') }}">
+            <button type="button">Volver</button>
+        </a>
+    </div>
+
+</body>
+</html>

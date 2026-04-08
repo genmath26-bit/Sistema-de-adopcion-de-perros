@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="alert alert-{{ category }}">
+        {{ message }}
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+</head>
+<body>
+    <h2>Registrar nuevo perrito</h2>
+    <form action="/agregar-perro" method="POST" enctype="multipart/form-data">
+        <input type="text" name="nombre" placeholder="Nombre" required>
+        <input type="number" name="edad" placeholder="Edad" required>
+        <input type="text" name="raza" placeholder="Raza" required>
+        <label>Foto del perrito:</label>
+        <input type="file" name="foto" accept="image/*" required>
+        <button type="submit">Guardar</button>
+    </form>
+    
+    <div style="text-align: center;">
+        <a href="{{ url_for('index') }}">
+            <button type="button" style="background-color: #666;">Volver</button>
+        </a>
+    </div>
+    <br>
+</body>
+</html>
